@@ -314,6 +314,10 @@
             background: linear-gradient(135deg, #11202b 0%, #04090d 100%);
             border: 1px solid rgba(0, 163, 255, 0.15);
         }
+        .canvas-cinema {
+            background: linear-gradient(135deg, #200b19 0%, #080206 100%);
+            border: 1px solid rgba(255, 0, 163, 0.2);
+        }
 
         .deck-badge {
             font-family: var(--font-mono);
@@ -331,27 +335,10 @@
             word-wrap: break-word;
         }
 
-        .status-dot-container {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--neon-mint);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--neon-mint);
-            border-radius: 50%;
-            display: inline-block;
-        }
-
         .deck-meta-info {
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1rem;
             margin-top: 1.5rem;
             align-items: flex-start;
         }
@@ -362,34 +349,12 @@
             line-height: 1.5;
         }
 
-        .raw-link-fallback {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--text-dark);
-            word-break: break-all;
-            text-decoration: none;
-            border-bottom: 1px dotted rgba(255,255,255,0.1);
-            padding-bottom: 2px;
-            display: inline-block;
-            margin-top: 0.25rem;
-        }
-
-        .raw-link-fallback:hover {
-            color: var(--genie-gold);
-        }
-
         /* MULTI-LINK COLLEGE CONTAINER */
         .multi-link-container {
             display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
             width: 100%;
-        }
-        
-        .college-link-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
         }
 
         /* CAMPAIGNS PLACEMENT LAYER */
@@ -437,6 +402,52 @@
             font-size: 0.75rem;
             color: var(--genie-gold);
             font-weight: 700;
+        }
+
+        /* EDUCATION TIMELINE ARCHITECTURE */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .edu-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 1.75rem;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .edu-grade {
+            position: absolute;
+            top: 1.75rem;
+            right: 1.75rem;
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            color: var(--neon-mint);
+            font-weight: 700;
+        }
+
+        .edu-degree {
+            font-size: 1.25rem;
+            color: var(--text-pure);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-inst {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--genie-gold);
+            margin-bottom: 1rem;
+        }
+
+        .edu-details {
+            font-size: 0.85rem;
+            color: var(--text-body);
+            line-height: 1.5;
         }
 
         /* RECRUITMENT CREDENTIALS MATRIX */
@@ -585,9 +596,27 @@
             .deck-badge { font-size: 0.7rem; letter-spacing: 2px; }
             .deck-title { font-size: 2.2rem; line-height: 1.1; }
             .deck-meta-info { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 2rem; }
-            .deck-summary { font-size: 0.95rem; margin-bottom: 0; margin-right: 2rem; }
-            .multi-link-container { width: auto; flex-direction: row; flex-wrap: wrap; }
-            .college-link-group { width: auto; }
+            .deck-summary { font-size: 0.95rem; margin-bottom: 0; }
+            .multi-link-container { width: auto; }
+
+            .edu-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+            .posts-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+            .post-editorial-card { padding: 2.5rem; gap: 0; }
+            .post-editorial-card h4 { font-size: 1.25rem; }
+            .post-editorial-card p { font-size: 0.9rem; margin-bottom: 2rem; }
+            .post-footer-action { font-size: 0.8rem; }
+
+            .matrix-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+            .matrix-box h3 { font-size: 1.6rem; }
+            .matrix-pill { font-size: 0.85rem; padding: 10px 18px; }
+
+            .premium-footer { padding: 100px 0 60px 0; }
+            .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: flex-start; }
+            .f-brand h4 { font-size: 2rem; }
+            .f-links { align-items: flex-end; gap: 1rem; }
+            .f-link-item { font-size: 0.9rem; }
+            .footer-copyright { flex-direction: row; justify-content: space-between; align-items: center; font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -619,9 +648,7 @@
             <div class="metrics-stack">
                 <div class="metric-card">
                     <div class="m-value">Rs 50 <span>CR</span></div>
-                    <div class="m-label">
-                        <div class="status-dot-container"><span class="status-dot"></span> Capital Unlocked</div>
-                    </div>
+                    <div class="m-label">Capital Unlocked</div>
                     <div class="m-sub">Total fundraising value generated via my graphic pitch deck layout for Gandhi Vidya Mandir's Prannath Hospital asset campaign.</div>
                 </div>
                 <div class="metric-card">
@@ -633,37 +660,75 @@
         </div>
     </header>
 
+    <section id="education">
+        <div class="container">
+            <div class="section-header">
+                <h2>Academic Foundations</h2>
+                <p>// High-tier technical and engineering metrics proving rigorous analytical validation.</p>
+            </div>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <div class="edu-grade">81%</div>
+                    <div class="edu-degree">Master of Computer Applications (MCA)</div>
+                    <div class="edu-inst">Technical and Product Engineering Specialization</div>
+                    <div class="edu-details">Advanced training in enterprise backend architectures, full-stack framework scalability, prompt engine optimization parameters, and user-centric systems implementation.</div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-grade">84%</div>
+                    <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+                    <div class="edu-inst">Undergraduate Computing Fundamentals</div>
+                    <div class="edu-details">Graduated with distinction. Built deep competencies in logical structures, data systems management, object-oriented software engineering principles, and core algorithmic modeling.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="visual-story">
         <div class="container">
             <div class="section-header">
-                <h2>Graphic Layout Architecture</h2>
-                <p>// Curated presentation frameworks, slide-decks, and brand assets viewable directly.</p>
+                <h2>Graphic Layout Architecture & Media Production</h2>
+                <p>// Curated presentation frameworks, award-winning scripts, and digital assets viewable directly.</p>
             </div>
 
             <div class="story-block">
                 <div class="story-meta">
-                    <h3>01 // Capital Fundraising Asset</h3>
+                    <h3>01 // Award-Winning Film: Women Empowerment</h3>
+                    <p>A masterclass in end-to-end creative direction, scriptwriting, production design, camera work, performance, and post-production asset editing. Engineered a gripping narrative highlighting structural social paradigms, securing <strong>First Place (Rank 1) across the entire college selection matrix</strong>.</p>
+                </div>
+                <div class="graphic-wrapper">
+                    <div class="deck-canvas canvas-cinema">
+                        <span class="deck-badge">// SHORT FILM // WRITER, DIRECTOR & EDITOR</span>
+                        <div class="deck-title" style="color: #ffb8e6;">Cinema Media Asset:<br>Empowerment Narrative</div>
+                        <div style="font-family:var(--font-mono); font-size:0.75rem; color:#ff00a3;">RANK 1 // COLLEGE COMPETITION CHAMPION</div>
+                    </div>
+                    <div class="deck-meta-info">
+                        <span class="deck-summary">Comprehensive multi-layer media project management including narrative tracking and video editing protocols.</span>
+                        <a href="https://drive.google.com/file/d/1tesRTedtDaoMurAsDH4mf8Z6yaBRiWRY/view?usp=drivesdk" target="_blank" class="action-btn secondary" style="padding:10px 18px; font-size:0.75rem; width:auto; border-color:#ff00a3;">Stream Film Asset &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-block">
+                <div class="story-meta">
+                    <h3>02 // Capital Fundraising Asset</h3>
                     <p>Strategic presentation wireframing designed for Gandhi Vidya Mandir's flagship healthcare vertical. Built to align mission values with investor models, effectively conveying the organization's mission, goals, and impact to directly drive over Rs 50 Crores in funding validation. Accompanied by front-end core website optimization layout assists.</p>
                 </div>
                 <div class="graphic-wrapper">
                     <div class="deck-canvas canvas-hospital">
                         <span class="deck-badge">// CORPORATE PITCH DECK PROJECT</span>
                         <div class="deck-title">Prannath Hospital <br>Ecosystem Deployment</div>
-                        <div class="status-dot-container"><span class="status-dot"></span> STATUS: Rs 50 CRORE SECURED</div>
+                        <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--neon-mint);">STATUS: Rs 50 CRORE SECURED</div>
                     </div>
                     <div class="deck-meta-info">
-                        <div style="flex: 1;">
-                            <span class="deck-summary">Dynamic slide-architecture prioritizing conversion typography scales and data clarity.</span><br>
-                            <a href="https://www.canva.com/design/DAFlUHXnl34/B74IEHue3Niwg0w54_5HCw/edit?utm_content=DAFlUHXnl34&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="raw-link-fallback">https://www.canva.com/design/DAFlUHXnl34/B74IEHue3Niwg0w54_5HCw/edit</a>
-                        </div>
-                        <a href="https://www.canva.com/design/DAFlUHXnl34/B74IEHue3Niwg0w54_5HCw/edit?utm_content=DAFlUHXnl34&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:14px 24px; font-size:0.75rem; width:auto; white-space:nowrap;">Inspect Asset &rarr;</a>
+                        <span class="deck-summary">Dynamic slide-architecture prioritizing conversion typography scales and data clarity.</span>
+                        <a href="https://www.canva.com/design/DAFlUHXnl34/B74IEHue3Niwg0w54_5HCw/edit" target="_blank" class="action-btn secondary" style="padding:10px 18px; font-size:0.75rem; width:auto;">Inspect Asset &rarr;</a>
                     </div>
                 </div>
             </div>
 
             <div class="story-block">
                 <div class="story-meta">
-                    <h3>02 // Educational Strategy Deck</h3>
+                    <h3>03 // Educational Strategy Deck</h3>
                     <p>An architectural visual project breakdown map detailing the importance, foundational metrics, target tracking, and strategic channels of modern digital marketing ecosystems.</p>
                 </div>
                 <div class="graphic-wrapper">
@@ -673,18 +738,15 @@
                         <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--royal-purple);">TOPIC: DIGITAL MARKETING LOGIC</div>
                     </div>
                     <div class="deck-meta-info">
-                        <div style="flex: 1;">
-                            <span class="deck-summary">Clean grid systems highlighting user flows and content conversion tracking channels.</span><br>
-                            <a href="https://www.canva.com/design/DAFjoAoRisI/ubXkCMY-PPR-1l8RuIWGvA/edit?utm_content=DAFjoAoRisI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="raw-link-fallback">https://www.canva.com/design/DAFjoAoRisI/ubXkCMY-PPR-1l8RuIWGvA/edit</a>
-                        </div>
-                        <a href="https://www.canva.com/design/DAFjoAoRisI/ubXkCMY-PPR-1l8RuIWGvA/edit?utm_content=DAFjoAoRisI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:14px 24px; font-size:0.75rem; width:auto; white-space:nowrap;">Inspect Asset &rarr;</a>
+                        <span class="deck-summary">Clean grid systems highlighting user flows and content conversion tracking channels.</span>
+                        <a href="https://www.canva.com/design/DAFjoAoRisI/ubXkCMY-PPR-1l8RuIWGvA/edit?utm_content=DAFjoAoRisI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:10px 18px; font-size:0.75rem; width:auto;">Inspect Asset &rarr;</a>
                     </div>
                 </div>
             </div>
 
             <div class="story-block">
                 <div class="story-meta">
-                    <h3>03 // High-Retention Carousel</h3>
+                    <h3>04 // High-Retention Carousel</h3>
                     <p>A multi-card social media concept assignment breaking down interface loops, attention traps, and everyday product dependencies with laptop/mobile screen hardware layers.</p>
                 </div>
                 <div class="graphic-wrapper">
@@ -694,18 +756,15 @@
                         <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--genie-gold);">UX SOCIAL MEDIA PARADIGM</div>
                     </div>
                     <div class="deck-meta-info">
-                        <div style="flex: 1;">
-                            <span class="deck-summary">High-contrast, swipe-optimized creative blocks engineered to maximize organic post retention loops.</span><br>
-                            <a href="https://www.canva.com/design/DAFjpd3v3QA/jszUpcljpT9XJsZWgxGJPw/edit?utm_content=DAFjpd3v3QA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="raw-link-fallback">https://www.canva.com/design/DAFjpd3v3QA/jszUpcljpT9XJsZWgxGJPw/edit</a>
-                        </div>
-                        <a href="https://www.canva.com/design/DAFjpd3v3QA/jszUpcljpT9XJsZWgxGJPw/edit?utm_content=DAFjpd3v3QA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:14px 24px; font-size:0.75rem; width:auto; white-space:nowrap;">Inspect Asset &rarr;</a>
+                        <span class="deck-summary">High-contrast, swipe-optimized creative blocks engineered to maximize organic post retention loops.</span>
+                        <a href="https://www.canva.com/design/DAFjpd3v3QA/jszUpcljpT9XJsZWgxGJPw/edit?utm_content=DAFjpd3v3QA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:10px 18px; font-size:0.75rem; width:auto;">Inspect Asset &rarr;</a>
                     </div>
                 </div>
             </div>
 
             <div class="story-block">
                 <div class="story-meta">
-                    <h3>04 // Promotional Event Poster</h3>
+                    <h3>05 // Promotional Event Poster</h3>
                     <p>A customized visual marketing canvas layout created to promote a community youth summer camp. Configured with structured design hierarchies and high-impact layout assets to drive sign-ups.</p>
                 </div>
                 <div class="graphic-wrapper">
@@ -715,18 +774,15 @@
                         <div style="font-family:var(--font-mono); font-size:0.75rem; color:#ff4545;">TYPE: BRAND MARKETING</div>
                     </div>
                     <div class="deck-meta-info">
-                        <div style="flex: 1;">
-                            <span class="deck-summary">Clean alignment focusing on key visual anchors and immediate call-to-action layout scaling.</span><br>
-                            <a href="https://www.canva.com/design/DAFORvXjMYE/-ir_q02yZSpOROrEgFaqjA/edit" target="_blank" class="raw-link-fallback">https://www.canva.com/design/DAFORvXjMYE/-ir_q02yZSpOROrEgFaqjA/edit</a>
-                        </div>
-                        <a href="https://www.canva.com/design/DAFORvXjMYE/-ir_q02yZSpOROrEgFaqjA/edit" target="_blank" class="action-btn secondary" style="padding:14px 24px; font-size:0.75rem; width:auto; white-space:nowrap;">Inspect Asset &rarr;</a>
+                        <span class="deck-summary">Clean alignment focusing on key visual anchors and immediate call-to-action layout scaling.</span>
+                        <a href="https://www.canva.com/design/DAFORvXjMYE/-ir_q02yZSpOROrEgFaqjA/edit" target="_blank" class="action-btn secondary" style="padding:10px 18px; font-size:0.75rem; width:auto;">Inspect Asset &rarr;</a>
                     </div>
                 </div>
             </div>
 
             <div class="story-block">
                 <div class="story-meta">
-                    <h3>05 // Academic Slide decks & Competitions</h3>
+                    <h3>06 // Academic Slide decks & Competitions</h3>
                     <p>A collection of structural academic presentations built during my college degree. Crafted for complex assignments and inter-college competitions to make detailed technical systems visually intuitive.</p>
                 </div>
                 <div class="graphic-wrapper">
@@ -736,20 +792,11 @@
                         <div style="font-family:var(--font-mono); font-size:0.75rem; color:#00a3ff;">PORTFOLIO ARCHIVE COLLECTION</div>
                     </div>
                     <div class="deck-meta-info">
-                        <span class="deck-summary" style="margin-bottom: 0.5rem; display: block;">Corporate layouts with rigorous information formatting, balancing aesthetics and technical charts.</span>
+                        <span class="deck-summary">Corporate layouts with rigorous information formatting, balancing aesthetics and technical charts.</span>
                         <div class="multi-link-container">
-                            <div class="college-link-group">
-                                <a href="https://www.canva.com/design/DAFgp-7YvxU/-bELVPj0TGErmbD6GrsDGg/edit?utm_content=DAFgp-7YvxU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:12px 20px; font-size:0.75rem; width:auto;">Deck 1 &rarr;</a>
-                                <a href="https://www.canva.com/design/DAFgp-7YvxU/-bELVPj0TGErmbD6GrsDGg/edit?utm_content=DAFgp-7YvxU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="raw-link-fallback">https://www.canva.com/design/DAFgp-7YvxU/...</a>
-                            </div>
-                            <div class="college-link-group">
-                                <a href="https://www.canva.com/design/DAE-87BYopU/5yY-w8DUrp2j6lhRQZEAKw/edit?utm_content=DAE-87BYopU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:12px 20px; font-size:0.75rem; width:auto;">Deck 2 &rarr;</a>
-                                <a href="https://www.canva.com/design/DAE-87BYopU/5yY-w8DUrp2j6lhRQZEAKw/edit?utm_content=DAE-87BYopU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="raw-link-fallback">https://www.canva.com/design/DAE-87BYopU/...</a>
-                            </div>
-                            <div class="college-link-group">
-                                <a href="https://www.canva.com/design/DAFfyRJXFeo/O3bTme6xeWWg4yVmHLBQPQ/edit?utm_content=DAFfyRJXFeo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:12px 20px; font-size:0.75rem; width:auto;">Deck 3 &rarr;</a>
-                                <a href="https://www.canva.com/design/DAFfyRJXFeo/O3bTme6xeWWg4yVmHLBQPQ/edit?utm_content=DAFfyRJXFeo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="raw-link-fallback">https://www.canva.com/design/DAFfyRJXFeo/...</a>
-                            </div>
+                            <a href="https://www.canva.com/design/DAFgp-7YvxU/-bELVPj0TGErmbD6GrsDGg/edit?utm_content=DAFgp-7YvxU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:8px 14px; font-size:0.7rem; width:auto;">Deck 1 &rarr;</a>
+                            <a href="https://www.canva.com/design/DAE-87BYopU/5yY-w8DUrp2j6lhRQZEAKw/edit?utm_content=DAE-87BYopU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:8px 14px; font-size:0.7rem; width:auto;">Deck 2 &rarr;</a>
+                            <a href="https://www.canva.com/design/DAFfyRJXFeo/O3bTme6xeWWg4yVmHLBQPQ/edit?utm_content=DAFfyRJXFeo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-btn secondary" style="padding:8px 14px; font-size:0.7rem; width:auto;">Deck 3 &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -823,9 +870,12 @@
                     <div class="matrix-pill">Ecosystem Layout Systems</div>
                 </div>
 
-                <h3 style="margin-top:2rem;">Leadership Credentials</h3>
-                <p style="font-size:0.95rem; line-height:1.7; color:var(--text-body);">
-                    Proving execution inside human teams as the <strong>Coordinator of Tech Design Nexus</strong> (MCA Creative Engine Lab) and former <strong>President of Silicon Club</strong>. I specialize in driving the collaborative systems required to deploy visual assets across channels.
+                <h3 style="margin-top:2rem;">Leadership & Event Execution</h3>
+                <p style="font-size:0.95rem; line-height:1.7; color:var(--text-body); margin-bottom: 1rem;">
+                    <strong>Coordinator of Tech Design Nexus (MCA Creative Engine Lab) & Former President of Silicon Club:</strong> Acted as primary lead driving collaborative design systems and visual media deployment pipelines.
+                </p>
+                <p style="font-size:0.85rem; line-height:1.6; color:var(--text-dark);">
+                    Actively conceptualized, managed, and executed large-scale inter-college layout hackathons and technical graphic design rounds. Attended multiple industry-grade tech seminars, Figma product workshops, and interface layout training bootcamps. Consistently competed in high-retention content creation benchmarks, building practical systems that bridge technical capabilities with design aesthetics.
                 </p>
             </div>
 
